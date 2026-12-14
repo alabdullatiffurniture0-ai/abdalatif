@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wa_ai_log_view_tree" model="ir.ui.view">
+        <field name="name">wa.ai.log.tree</field>
+        <field name="model">wa.ai.log</field>
+        <field name="arch" type="xml">
+            <tree create="0" decoration-danger="status == 'error'"
+                  decoration-warning="status == 'handover'" decoration-muted="status == 'skipped'">
+                <field name="create_date" string="Date"/>
+                <field name="phone"/>
+                <field name="inbound_text"/>
+                <field name="reply_text"/>
+                <field name="status"/>
+                <field name="duration"/>
+                <field name="model_name" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="wa_ai_log_view_form" model="ir.ui.view">
+        <field name="name">wa.ai.log.form</field>
+        <field name="model">wa.ai.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date" string="Date"/>
+                            <field name="phone"/>
+                            <field name="channel_id"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="duration"/>
+                            <field name="model_name"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="inbound_text"/>
+                        <field name="reply_text"/>
+                        <field name="error" invisible="not error"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wa_ai_log_view_search" model="ir.ui.view">
+        <field name="name">wa.ai.log.search</field>
+        <field name="model">wa.ai.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="phone"/>
+                <field name="inbound_text"/>
+                <filter name="errors" string="Errors" domain="[('status', '=', 'error')]"/>
+                <filter name="handovers" string="Handovers" domain="[('status', '=', 'handover')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="wa_ai_log_action" model="ir.actions.act_window">
+        <field name="name">AI Assistant Log</field>
+        <field name="res_model">wa.ai.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

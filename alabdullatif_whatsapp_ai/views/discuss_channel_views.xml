@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="discuss_channel_wa_ai_view_tree" model="ir.ui.view">
+        <field name="name">discuss.channel.wa.ai.tree</field>
+        <field name="model">discuss.channel</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <tree string="WhatsApp conversations" create="0" delete="0" editable="top">
+                <field name="name" readonly="1"/>
+                <field name="whatsapp_number" readonly="1"/>
+                <field name="wa_account_id" readonly="1"/>
+                <field name="wa_ai_paused" widget="boolean_toggle"/>
+                <field name="wa_ai_paused_until"/>
+                <button name="action_wa_ai_resume" type="object" string="Resume AI"
+                        icon="fa-play" invisible="not wa_ai_paused"/>
+                <button name="action_wa_ai_pause" type="object" string="Pause AI"
+                        icon="fa-pause" invisible="wa_ai_paused"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="discuss_channel_wa_ai_action" model="ir.actions.act_window">
+        <field name="name">WhatsApp conversations</field>
+        <field name="res_model">discuss.channel</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="discuss_channel_wa_ai_view_tree"/>
+        <field name="domain">[('channel_type', '=', 'whatsapp')]</field>
+    </record>
+</odoo>

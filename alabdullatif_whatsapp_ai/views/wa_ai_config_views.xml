@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wa_ai_config_view_tree" model="ir.ui.view">
+        <field name="name">wa.ai.config.tree</field>
+        <field name="model">wa.ai.config</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_name"/>
+                <field name="wa_account_ids" widget="many2many_tags"/>
+                <field name="test_mode"/>
+                <field name="enabled" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="wa_ai_config_view_form" model="ir.ui.view">
+        <field name="name">wa.ai.config.form</field>
+        <field name="model">wa.ai.config</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp AI Assistant">
+                <header>
+                    <button name="action_test_connection" type="object"
+                            string="Test connection" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Test mode" bg_color="text-bg-warning"
+                            invisible="not test_mode"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Activation">
+                            <field name="enabled" widget="boolean_toggle"/>
+                            <field name="wa_account_ids" widget="many2many_tags"
+                                   placeholder="All WhatsApp accounts"/>
+                            <field name="test_mode"/>
+                            <field name="test_numbers" invisible="not test_mode"
+                                   required="test_mode and enabled"
+                                   placeholder="9665XXXXXXXX (one per line)"/>
+                        </group>
+                        <group string="Gemini / LLM">
+                            <field name="base_url"/>
+                            <field name="model_name"/>
+                            <field name="api_key" password="True"/>
+                            <field name="reasoning_effort"/>
+                            <field name="temperature"/>
+                            <field name="max_tokens"/>
+                            <field name="timeout"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Conversation">
+                            <field name="history_limit"/>
+                            <field name="reply_delay"/>
+                            <field name="bot_partner_id"/>
+                        </group>
+                        <group string="Handover to employees">
+                            <field name="handover_keywords"/>
+                            <field name="resume_after_hours"/>
+                            <field name="notify_user_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Instructions" name="prompt">
+                            <field name="system_prompt" nolabel="1"/>
+                        </page>
+                        <page string="Knowledge base" name="kb">
+                            <field name="knowledge_base" nolabel="1"/>
+                        </page>
+                        <page string="Fixed messages" name="messages">
+                            <group>
+                                <field name="handover_message"/>
+                                <field name="error_message"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wa_ai_config_action" model="ir.actions.act_window">
+        <field name="name">AI Assistant Settings</field>
+        <field name="res_model">wa.ai.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

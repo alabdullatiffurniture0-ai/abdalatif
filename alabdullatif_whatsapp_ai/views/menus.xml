@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_wa_ai_root" name="WhatsApp AI" sequence="90"
+              groups="base.group_system" web_icon="whatsapp,static/description/icon.png"/>
+    <menuitem id="menu_wa_ai_conversations" name="Conversations" parent="menu_wa_ai_root"
+              action="discuss_channel_wa_ai_action" sequence="10"/>
+    <menuitem id="menu_wa_ai_log" name="Log" parent="menu_wa_ai_root"
+              action="wa_ai_log_action" sequence="20"/>
+    <menuitem id="menu_wa_ai_config" name="Settings" parent="menu_wa_ai_root"
+              action="wa_ai_config_action" sequence="30"/>
+</odoo>

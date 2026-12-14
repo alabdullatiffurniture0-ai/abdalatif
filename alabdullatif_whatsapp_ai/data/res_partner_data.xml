@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="partner_wa_ai_bot" model="res.partner">
+        <field name="name">مساعدة العبداللطيف الذكية</field>
+        <field name="active" eval="True"/>
+        <field name="is_company" eval="False"/>
+    </record>
+</odoo>
